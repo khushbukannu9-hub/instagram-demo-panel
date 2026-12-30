@@ -1,33 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Instagram Demo Panel</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Profile Demo</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #050505;
+  color: #00ff80;
+  font-family: monospace;
+  margin: 0;
+  padding: 18px;
+}
+
+.panel {
+  max-width: 520px;
+  margin: 25px auto;
+  padding: 22px;
+  border: 1px solid #00ff80;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #00ff8044;
+  text-align: center;
+}
+
+h1 {
+  font-size: 23px;
+}
+
+.notice {
+  color: #ffcc44;
+  font-size: 12px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  background: #111;
+  color: white;
+  border: 1px solid #00ff80;
+  border-radius: 6px;
+}
+
+button {
+  padding: 13px 20px;
+  margin: 8px;
+  background: #00ff80;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.profile {
+  margin-top: 25px;
+  padding: 18px;
+  border: 1px solid #444;
+  border-radius: 12px;
+}
+
+.avatar {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #00ff80;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.stats div {
+  font-size: 13px;
+}
+
+.stats strong {
+  display: block;
+  font-size: 20px;
+  color: white;
+}
+
+.credentials {
+  border: 1px solid #444;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+footer {
+  color: #ffcc44;
+  font-size: 12px;
+  margin-top: 22px;
+}
+</style>
 </head>
+
 <body>
-  <main class="panel">
-    <h1>INSTAGRAM DEMO PANEL</h1>
-    <p class="notice">PUBLIC PROFILE SIMULATION</p>
 
-    <input id="username" placeholder="Enter Instagram username">
+<main class="panel">
 
-    <button onclick="loadProfile()">LOAD PROFILE</button>
+<h1>INSTAGRAM PROFILE PANEL</h1>
+<p class="notice">PUBLIC PROFILE DEMO SIMULATOR</p>
 
-    <section id="profile">
-      <h2>PROFILE PREVIEW</h2>
-      <p id="result">Waiting for username...</p>
-    </section>
+<input id="username" placeholder="Instagram username">
+<input id="displayName" placeholder="Display name">
+<input id="photo" placeholder="Demo profile image URL">
+<textarea id="bio" placeholder="Profile bio"></textarea>
 
-    <section class="credentials">
-      <h3>DEMO CREDENTIALS</h3>
-      <p>Password: DEMO_PASSWORD_******</p>
-      <p>Account access: SIMULATED ONLY</p>
-    </section>
+<input id="followers" type="number" placeholder="Followers">
+<input id="following" type="number" placeholder="Following">
+<input id="posts" type="number" placeholder="Posts">
 
-    <footer>DEMO ONLY — NO REAL ACCOUNT ACCESS</footer>
-  </main>
-  <script src="script.js"></script>
+<button onclick="loadProfile()">SHOW PROFILE</button>
+
+<section class="profile">
+<h2>PROFILE PREVIEW</h2>
+
+<img id="avatar" class="avatar"
+src="https://placehold.co/120x120/111111/00ff80?text=DEMO"
+alt="Demo profile photo">
+
+<h2 id="name">Demo User</h2>
+<p id="handle">@demo_user</p>
+<p id="bioResult">Demo profile biography</p>
+
+<div class="stats">
+<div><strong id="followerCount">0</strong>Followers</div>
+<div><strong id="followingCount">0</strong>Following</div>
+<div><strong id="postCount">0</strong>Posts</div>
+</div>
+
+<p>Profile data: USER PROVIDED DEMO</p>
+</section>
+
+<section class="credentials">
+<h3>DEMO CREDENTIALS</h3>
+<p>Password: DEMO_PASSWORD_******</p>
+<p>Account Access: SIMULATED ONLY</p>
+</section>
+
+<footer>
+DEMO ONLY — NO REAL LOGIN OR ACCOUNT ACCESS
+</footer>
+
+</main>
+
+<script>
+function loadProfile() {
+
+  const username =
+    document.getElementById("username").value.trim();
+
+  if (!/^[a-zA-Z0-9._]{1,30}$/.test(username)) {
+    alert("Enter a valid username");
+    return;
+  }
+
+  const displayName =
+    document.getElementById("displayName").value.trim();
+
+  const bio =
+    document.getElementById("bio").value.trim();
+
+  const photo =
+    document.getElementById("photo").value.trim();
+
+  const followers =
+    document.getElementById("followers").value || "0";
+
+  const following =
+    document.getElementById("following").value || "0";
+
+  const posts =
+    document.getElementById("posts").value || "0";
+
+  document.getElementById("name").textContent =
+    displayName || username;
+
+  document.getElementById("handle").textContent =
+    "@" + username;
+
+  document.getElementById("bioResult").textContent =
+    bio || "No demo bio added";
+
+  document.getElementById("followerCount").textContent =
+    Number(followers).toLocaleString();
+
+  document.getElementById("followingCount").textContent =
+    Number(following).toLocaleString();
+
+  document.getElementById("postCount").textContent =
+    Number(posts).toLocaleString();
+
+  if (photo.startsWith("https://")) {
+    document.getElementById("avatar").src = photo;
+  } else {
+    document.getElementById("avatar").src =
+      "https://placehold.co/120x120/111111/00ff80?text=DEMO";
+  }
+}
+</script>
+
 </body>
 </html>
